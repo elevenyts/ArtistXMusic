@@ -25,7 +25,7 @@ A feature-rich, high-performance, and lag-free Telegram Music Bot designed for s
 - **Smart Queue Management**: Smooth queue control supporting 30+ tracks seamlessly.
 - **Multi-Assistant Architecture**: Automatically invites assistant accounts to handle voice calls.
 - **Interactive Tournaments**: In-chat Solo and Team Battle gaming arenas with live leaderboards.
-- **Multi-Language Support**: Fully localized with dynamic switching across 22 major languages.
+- **Multi-Language Support**: Fully localized with dynamic switching across 20 major languages.
 
 ---
 
@@ -57,7 +57,7 @@ Made with ❤️ by **Artist** · Powered by **ArtistBots**
 
 `Pyrogram` · `PyTgCalls` · `MongoDB` · `Telegram Bot API`
 
-📢 Channel: [Artistbots](https://t.me/artistbots) · 💬 Support: [Elevenytschats](https://t.me/elevenytschats)
+📢 Channel: [Artistbots](https://t.me/artistbots) · 💬 Support: [snehbots](https://t.me/snehbots)
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

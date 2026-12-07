@@ -139,6 +139,10 @@ async def _controls(_, query: types.CallbackQuery):
         new_state = not await db.get_autoplay(chat_id)
         await db.set_autoplay(chat_id, new_state)
         await query.answer("🔁 Autoplay: ON" if new_state else "⏹ Autoplay: OFF")
+        await utils.autoplay_log(
+            query.message.chat, query.from_user, new_state,
+            source="button", target_chat_id=chat_id, link=query.message.link,
+        )
         # keep the existing status/timer row, rebuild the rest
         status = None
         try:
@@ -196,6 +200,20 @@ async def _controls(_, query: types.CallbackQuery):
 
     elif action == "skip":
         await tune.play_next(chat_id)
+
+        # play_next() plays the next queued song, or (if the queue is empty and
+        # autoplay is ON) finds a similar song. If it did, the call is still
+        # active and the new "now playing" message is already out, so just
+        # remove the old message - no "skipped" notice needed.
+        if await db.get_call(chat_id):
+            try:
+                await query.message.delete()
+            except Exception:
+                pass
+            return
+
+        # Nothing left to play (queue empty and autoplay OFF / failed):
+        # fall through and show the usual "skipped" message.
         status = query.lang["skipped"]
         reply = query.lang["play_skipped"].format(user)
 
@@ -500,14 +518,14 @@ async def _help(_, query: types.CallbackQuery):
 
 
 _LANG_NAMES = {
-    "en": "🇬🇧 English", "hi": "🇮🇳 Hindi", "te": "🇮🇳 Telugu",
+    "en": "🇬🇧 English", "hi": "🇮🇳 Hindi",
     "ko": "🇰🇷 Korean", "my": "🇲🇲 Myanmar", "id": "🇮🇩 Indonesian",
     "pt": "🇧🇷 Portuguese", "ar": "🇸🇦 Arabic", "es": "🇪🇸 Spanish",
     "fr": "🇫🇷 French", "ru": "🇷🇺 Russian", "de": "🇩🇪 German",
     "tr": "🇹🇷 Turkish", "bn": "🇧🇩 Bengali", "th": "🇹🇭 Thai",
     "vi": "🇻🇳 Vietnamese", "ja": "🇯🇵 Japanese", "zh": "🇨🇳 Chinese",
     "ur": "🇵🇰 Urdu", "fa": "🇮🇷 Persian",
-    "bho": "🇮🇳 Bhojpuri", "ne": "🇳🇵 Nepali",
+    "ne": "🇳🇵 Nepali",
 }
 
 

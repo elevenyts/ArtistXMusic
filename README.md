@@ -13,7 +13,7 @@
 <br>
 
 [![Telegram Channel](https://img.shields.io/badge/📢_Channel-Artistbots-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0D1117)](https://t.me/Artistbots)
-[![Support Group](https://img.shields.io/badge/💬_Support-ArtistMusic-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0D1117)](https://t.me/Elevenytschats)
+[![Support Group](https://img.shields.io/badge/💬_Support-ArtistMusic-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0D1117)](https://t.me/snehbots)
 
 </div>
 
@@ -189,7 +189,7 @@
 | `STRING_SESSION` | ✅ | Pyrogram String Session for assistant |
 | `MONGO_DB_URI` | ✅ | MongoDB connection string |
 | `LOGGER_ID` | ✅ | Telegram group ID for logs |
-| `OWNER_ID` | ✅ | Your Telegram user ID |
+| `OWNER_ID` | ✅ | Your Telegram user ID (main owner) |
 | `ARTISTBOTS_API_URL` | ⚙️ | ArtistBots API endpoint — `https://api.artistbotsapi.bond` (default) |
 | `ARTISTBOTS_KEY` | ⚙️ | API key — log in at [artistbotsapi.bond](https://artistbotsapi.bond) to get your key |
 | `SUPPORT_CHAT` | 🔵 | Support group link (optional) |
@@ -393,6 +393,8 @@ docker run -d --env-file .env --name artistmusic artistmusic
 /welcome [on/off]
 /vclog [on/off] — VC join/leave alerts
 /userbotjoin /userbotleave
+/joinvc [all|chat_id] — (owner/sudo) assistant joins the group VC(s); run in bot DM for all groups
+/leavevc [all|chat_id] — (owner/sudo) assistant leaves the parked VC(s)
 ```
 > Time format: `30s` · `10m` · `2h` · `3d`
 
@@ -412,15 +414,13 @@ docker run -d --env-file .env --name artistmusic artistmusic
 One command, five aliases. Every message carries **6 emojis** — each emoji is a hidden mention of one member, tap it to open that profile. FloodWait is handled automatically: the bot waits, **resends the same batch** (nobody is skipped) and slows down afterwards.
 
 ```
-/gmtag  /gntag  /hitag
-/lifetag  /shayari
+/gmtag  /gntag  /shayari
 ```
 Fun tags — one member per message with a random line.
 
 ```
-/tagstop  /tagoff  /ustop
-/gmstop /gnstop /histop
-/lifestop /shayarioff
+/tagstop  /tagoff  /ustop  /cancel
+/gmstop /gnstop /shayarioff
 ```
 Stop a running tag session.
 
@@ -471,7 +471,7 @@ Stop a running tag session.
 | Platform | Link |
 |:---:|:---:|
 | 📢 Updates Channel | [Artistbots](https://t.me/Artistbots) |
-| 💬 Support Group | [Elevenytschats](https://t.me/elevenytschats) |
+| 💬 Support Group | [snehbots](https://t.me/snehbots) |
 
 </div>
 
