@@ -53,45 +53,45 @@ tasks: List = []
 boot: float = time.time()
 
 # Initialize bot client
-from ArtistMusic.core.bot import Bot
+from ArtistMusic.engine.client import Bot
 app = Bot()
 
 # Ensure required directories exist
-from ArtistMusic.core.dir import ensure_dirs
+from ArtistMusic.engine.paths import ensure_dirs
 ensure_dirs()
 
 # Initialize userbot/assistant clients
-from ArtistMusic.core.userbot import Userbot
+from ArtistMusic.engine.ub import Userbot
 userbot = Userbot()
 
 # Initialize database connection
-from ArtistMusic.core.mongo import MongoDB
+from ArtistMusic.engine.database import MongoDB
 db = MongoDB()
 
 # Initialize language system
-from ArtistMusic.core.lang import Language
+from ArtistMusic.engine.language import Language
 lang = Language()
 
 # Initialize Telegram and YouTube utilities
-from ArtistMusic.core.telegram import Telegram
-from ArtistMusic.core.youtube import YouTube
+from ArtistMusic.engine.tg import Telegram
+from ArtistMusic.engine.yt import YouTube
 tg = Telegram()
 yt = YouTube()
 
 # Initialize preload manager for background track downloading
-from ArtistMusic.core.preload import PreloadManager
+from ArtistMusic.engine.prefetch import PreloadManager
 preload = PreloadManager()
 
 # Initialize queue manager
-from ArtistMusic.helpers import Queue
+from ArtistMusic.toolkit import Queue
 queue = Queue()
 
 # Initialize preload manager for next-track downloading
-from ArtistMusic.helpers._preload import PreloadManager
+from ArtistMusic.toolkit.warmup import PreloadManager
 preload = PreloadManager()
 
 # Initialize call handler
-from ArtistMusic.core.calls import TgCall
+from ArtistMusic.engine.voice_calls import TgCall
 tune = TgCall()
 
 

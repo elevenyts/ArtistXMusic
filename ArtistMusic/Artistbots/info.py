@@ -7,7 +7,7 @@
 # Channel      : https://t.me/artistbots
 # ==========================================================
 #
-# Plugin   : /info /userinfo /whois
+# Plugin   : /info
 # Location : ArtistMusic/Artistbots/info.py
 #
 #   Reply to someone, pass @username / user-ID, or use it alone for yourself.
@@ -30,7 +30,7 @@ _STATUS = {
 }
 
 
-@app.on_message(filters.command(["info", "userinfo", "whois"]) & ~app.bl_users)
+@app.on_message(filters.command(["info"]))
 async def info_cmd(client, message: Message):
     if message.reply_to_message and message.reply_to_message.from_user:
         user = message.reply_to_message.from_user

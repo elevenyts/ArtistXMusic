@@ -38,7 +38,7 @@ if sys.platform != "win32":
 
 from ArtistMusic import (tasks, tune, app, config, db,
                    logger, stop, userbot, yt)
-from ArtistMusic.plugins import all_modules
+from ArtistMusic.modules import all_modules
 from ArtistMusic.Artistbots import all_modules as artistbots_modules
 
 
@@ -63,11 +63,9 @@ BOT_COMMANDS = [
     BotCommand("cvplayforce", "❖ ᴄʜᴀɴɴᴇʟ ғᴏʀᴄᴇ ᴠɪᴅᴇᴏ • ғᴏʀᴄᴇ ᴠɪᴅᴇᴏ ɪɴ ᴄʜᴀɴɴᴇʟ"),
     BotCommand("channelplay", "❖ ᴄᴏɴɴᴇᴄᴛ ᴄʜᴀɴɴᴇʟ • ʟɪɴᴋ ɢʀᴏᴜᴘ ᴛᴏ ᴄʜᴀɴɴᴇʟ"),
     BotCommand("loop", "❖ ʟᴏᴏᴘ ᴍᴏᴅᴇ • ᴇɴᴀʙʟᴇ ᴏʀ ᴅɪsᴀʙʟᴇ ʟᴏᴏᴘ"),
-    BotCommand("stats", "❖ ʙᴏᴛ sᴛᴀᴛs • sʜᴏᴡ ʙᴏᴛ sᴛᴀᴛɪsᴛɪᴄs"),
     BotCommand("shuffle", "❖ sʜᴜғғʟᴇ ǫᴜᴇᴜᴇ • ʀᴀɴᴅᴏᴍɪᴢᴇ ᴛʀᴀᴄᴋ ᴏʀᴅᴇʀ"),
     BotCommand("seek", "❖ sᴇᴇᴋ ғᴏʀᴡᴀʀᴅ • sᴋɪᴘ ᴛᴏ sᴘᴇᴄɪғɪᴄ ᴛɪᴍᴇ"),
     BotCommand("seekback", "❖ sᴇᴇᴋ ʙᴀᴄᴋᴡᴀʀᴅ • ɢᴏ ʙᴀᴄᴋ ᴛᴏ ᴘʀᴇᴠɪᴏᴜs ᴛɪᴍᴇ"),
-    BotCommand("tagall", "❖ ᴛᴀɢ ᴀʟʟ • ᴍᴇɴᴛɪᴏɴ ᴇᴠᴇʀʏᴏɴᴇ ɪɴ ɢʀᴏᴜᴘ"),
 ]
 
 
@@ -117,7 +115,7 @@ async def main():
         
         # Step 5: Start assistant/userbot clients (for joining voice chats).
         # Extra-owner loading + the owner-sync background loop now live
-        # inside Userbot.boot() (moved from core/ownersync.py).
+        # inside Userbot.boot() (moved from engine/ub.py).
         await userbot.boot()
         
         # Step 6: Initialize voice call handler
@@ -126,7 +124,7 @@ async def main():
         # Step 7: Load all plugin modules (commands like /play, /pause, etc.)
         for module in all_modules:
             try:
-                importlib.import_module(f"ArtistMusic.plugins.{module}")
+                importlib.import_module(f"ArtistMusic.modules.{module}")
             except Exception as e:
                 logger.error(f"Failed to load plugin {module}: {e}", exc_info=True)
         # Artistbots group-manager modules (ArtistMusic/Artistbots/)
@@ -144,11 +142,10 @@ async def main():
         except Exception as e:
             logger.error(f"Failed to set bot commands: {e}")
 
-        # Step 8: Load sudo users and blacklisted users from database
+        # Step 8: Load sudo users from database
         sudoers = await db.get_sudoers()
         app.sudoers.update(sudoers)  # Add sudo users to set
         app.sudo_filter.update(sudoers)  # Add sudo users to filter
-        app.bl_users.update(await db.get_blacklisted())  # Add blacklisted users to filter
         logger.info(f"👑 Loaded {len(app.sudoers)} sudo users.")
 
         logger.info("\n🎉 Bot started successfully! Ready to play music! 🎵\n")

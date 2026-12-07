@@ -37,7 +37,8 @@
 - [Environment Variables](#-environment-variables)
 - [Deploy](#-deploy)
 - [Commands](#-commands)
-- [Group Manager, Tag & Sticker Tools](#-group-manager-tag--sticker-tools)
+- [Group Tools](#-group-tools)
+- [Project Structure](#-project-structure)
 - [Security](#-security)
 - [Support](#-support)
 - [Credits](#-credits)
@@ -47,7 +48,7 @@
 ## 〔 ✦ 〕 Overview
 
 > **ArtistMusic** is a next-generation Telegram Voice Chat Music Bot engineered for performance, stability, and scale.
-> Built on **Pyrogram** · **PyTgCalls** · **MongoDB** — delivering crystal-clear audio with powerful admin tooling, a full group-manager suite, member tagging, sticker-pack tools and multi-language support across global communities.
+> Built on **Pyrogram** · **PyTgCalls** · **MongoDB** — delivering crystal-clear audio with powerful admin tooling and info group tools.
 
 <br>
 
@@ -79,8 +80,6 @@
 ✦ Skip Current Track
 ✦ Force Play (Skip Queue)
 ✦ Stop Playback
-✦ Mute / Unmute Assistant
-✦ Volume Control
 ✦ Queue Cleanup
 ✦ Seek Forward / Backward
   (seek message auto-deletes)
@@ -96,9 +95,6 @@
 ```
 ✦ Authorized Users System
 ✦ Sudo Users Panel
-✦ Global Ban System
-✦ User Statistics
-✦ Blacklist Chat / User
 ✦ Owner Controls
 ✦ Admin-Only Play Mode
 ✦ Force Admin Mode
@@ -111,12 +107,10 @@
 ```
 ✦ Restart Command
 ✦ Broadcast System
-✦ Maintenance Mode
 ✦ Live Logs Monitor
 ✦ Error Reporting
 ✦ Auto Restart Support
 ✦ MongoDB Integration
-✦ Multi-Language Support
 ```
 
 </td>
@@ -124,32 +118,13 @@
 <tr>
 <td width="50%">
 
-### 🛠 Group Manager
+### 🛠 Group Tools
 ```
-✦ Ban / Mute / Kick (+ timed)
-✦ Promote / Demote / Temp Admin
-✦ Pin / Unpin / Purge / Delete
-✦ Mass Actions (owner only)
-✦ Zombie (Deleted Acc) Cleaner
-✦ Welcome Card for New Members
-✦ VC Join / Leave Alerts (/vclog)
 ✦ User Info Lookup
-✦ Group Photo / Title / Description
 ```
 
 </td>
 <td width="50%">
-
-### 📣 Tag & 🎴 Stickers
-```
-✦ /tagall — 6 hidden emoji mentions
-  per message, FloodWait safe
-✦ Fun Tags (GM / GN / Hi / Quotes)
-✦ /kang — copy a whole sticker pack
-✦ /sticker — pack from one sticker
-✦ Packs named "<You> by Artistbots"
-✦ Same pack or new pack prompt
-```
 
 </td>
 </tr>
@@ -318,6 +293,8 @@ docker run -d --env-file .env --name artistmusic artistmusic
 /play    — Play audio
 /vplay   — Play video
 /cplay   — Channel play
+/playforce — Force play (skip queue)
+/autoplay — Toggle autoplay
 /pause   — Pause stream
 /resume  — Resume stream
 /skip    — Skip track
@@ -338,10 +315,9 @@ docker run -d --env-file .env --name artistmusic artistmusic
 /authlist — View auth list
 /seek     — Seek stream
 /seekback — Seek backward
-/mute     — Mute assistant
-/unmute   — Unmute assistant
-/volume   — Set volume
 /stop     — Stop playback
+/channelplay — Linked channel play
+/playmode — Play / admin mode settings
 ```
 
 </td>
@@ -353,12 +329,13 @@ docker run -d --env-file .env --name artistmusic artistmusic
 /delsudo     — Remove sudo
 /sudolist    — List sudos
 /broadcast   — Send broadcast
-/gban        — Global ban
-/ungban      — Global unban
-/maintenance — Toggle mode
-/stats       — Bot statistics
 /restart     — Restart bot
+/update      — Update from git & restart
 /logs        — View logs
+/logger      — Toggle logger
+/leave       — Bot leaves chat
+/leaveall    — Assistants leave inactive chats
+/ac          — Active calls count
 ```
 
 </td>
@@ -367,80 +344,77 @@ docker run -d --env-file .env --name artistmusic artistmusic
 
 <br>
 
-## 〔 ✦ 〕 Group Manager, Tag & Sticker Tools
+## 〔 ✦ 〕 Group Tools
 
 <table>
 <tr>
 <td width="50%">
 
-**🛠 Group Manager** *(admins)*
+**🛠 Group Tools** *(admins)*
 ```
-/ban /unban /dban /sban
-/tban  <time>  — timed ban
-/mute /unmute
-/tmute <time>  — timed mute
-/kick /kickme
-/promote /fullpromote /demote
-/tempadmin <time>
-/pin /unpin
-/purge /spurge /del
-/deleteall
-/zombies — clean deleted accounts
-/info /userinfo /whois
-/admins /staff
-/setphoto /removephoto
-/settitle /setdescription
-/welcome [on/off]
-/vclog [on/off] — VC join/leave alerts
-/userbotjoin /userbotleave
+/info   — User info
+/id     — Your ID & chat ID
+/ping   — Ping & memory usage
+/link   — Stream link of current track
 /joinvc [all|chat_id] — (owner/sudo) assistant joins the group VC(s); run in bot DM for all groups
 /leavevc [all|chat_id] — (owner/sudo) assistant leaves the parked VC(s)
 ```
-> Time format: `30s` · `10m` · `2h` · `3d`
-
-**💣 Mass Actions** *(group owner only)*
-```
-/kickall   /banall   /unbanall
-/muteall   /unmuteall /unpinall
-```
-
 </td>
 <td width="50%">
-
-**📣 Tag Everyone** *(admins)*
-```
-/tagall  /all  @all  /utag  /mention [text]
-```
-One command, five aliases. Every message carries **6 emojis** — each emoji is a hidden mention of one member, tap it to open that profile. FloodWait is handled automatically: the bot waits, **resends the same batch** (nobody is skipped) and slows down afterwards.
-
-```
-/gmtag  /gntag  /shayari
-```
-Fun tags — one member per message with a random line.
-
-```
-/tagstop  /tagoff  /ustop  /cancel
-/gmstop /gnstop /shayarioff
-```
-Stop a running tag session.
-
-**🎴 Stickers** *(everyone)*
-```
-/kang    — reply to a sticker
-/sticker — reply to a sticker
-```
-- `/kang` duplicates the **whole pack** of that sticker into a new pack owned by you.
-- `/sticker` makes a pack with **only that one sticker**. Run it again and the bot asks: **add to the same pack** or **create a new one**.
-- Pack title: **`<Your name> by Artistbots`** (`… 2`, `… 3` for later packs).
-- A pack holds one type only (static / animated / video) and up to 120 stickers.
 
 </td>
 </tr>
 </table>
 
-> ℹ️ For `@all` to work the bot must be an **admin** in the group (or have privacy mode turned off in @BotFather), otherwise Telegram does not deliver plain-text messages to it.
-> ℹ️ **VC alerts** (`/vclog on|off`, default **on**): while the assistant is in the voice chat, the bot posts who **joined**, **left** or was **removed**. Alerts are queued per chat, de-duplicated and FloodWait-safe.
-> ℹ️ Sticker packs can only be created for users the bot has seen (any user who has messaged in the group, or started the bot).
+<br>
+
+## 〔 ✦ 〕 Project Structure
+
+```
+ArtistMusic-main/
+├── ArtistMusic/
+│   ├── __init__.py          # creates app, userbot, db, lang, tune ...
+│   ├── __main__.py          # startup: db, bot, assistants, plugin loader
+│   ├── Artist_assets/       # fonts used for thumbnails
+│   ├── Artistbots/          # group-manager helpers (/info)
+│   ├── engine/              # core services
+│   │   ├── client.py        #   bot client
+│   │   ├── ub.py            #   assistant (userbot) clients
+│   │   ├── voice_calls.py   #   voice chat calls
+│   │   ├── database.py      #   MongoDB
+│   │   ├── language.py      #   language handling
+│   │   ├── paths.py         #   directory setup
+│   │   ├── prefetch.py      #   track preloading
+│   │   ├── auto_queue.py    #   autoplay queue
+│   │   ├── tg.py            #   Telegram file downloads
+│   │   └── yt.py            #   YouTube / stream source
+│   ├── toolkit/             # shared helpers
+│   │   ├── keyboards.py     #   buttons & help menu text
+│   │   ├── perms.py         #   admin / permission checks
+│   │   ├── player.py        #   play flow helpers
+│   │   ├── queue_store.py   #   queue storage
+│   │   ├── models.py        #   Track / Media dataclasses
+│   │   ├── thumbs.py        #   thumbnail generator
+│   │   ├── warmup.py        #   preload manager
+│   │   ├── runner.py        #   eval / exec runner
+│   │   └── tools.py         #   utilities
+│   └── modules/             # command handlers (auto-loaded)
+│       ├── stream.py        #   /play /vplay /cplay ...
+│       ├── vc_pause.py  vc_resume.py  vc_stop.py  next_track.py
+│       ├── seek_track.py  loop_mode.py  mix_queue.py  track_queue.py
+│       ├── auto_play.py  cplay_mode.py  auth_users.py  owners.py
+│       ├── vc_join.py  bot_leave.py  auto_leave.py  vc_active.py
+│       ├── gcast.py  system.py  run_code.py  status.py  user_info.py
+│       └── welcome.py  chat_join.py  cb_handlers.py  inline_search.py
+│           extras.py  mention_admins.py
+├── config.py                # environment variables
+├── requirements.txt
+├── Dockerfile  docker-compose.yml  Procfile  app.json
+├── heroku.yml  railway.json  render.yaml  fly.toml
+└── setup  start             # install & run scripts
+```
+
+Every file inside `ArtistMusic/modules/` is loaded automatically at startup, so a new command only needs a new file there.
 
 <br>
 
